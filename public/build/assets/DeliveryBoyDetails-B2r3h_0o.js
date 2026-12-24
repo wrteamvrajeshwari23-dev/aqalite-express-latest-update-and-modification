@@ -1,0 +1,1 @@
+import{R as e,T as t,Z as n,tt as r}from"./vendor-vue-CzGUGMHf.js";import{s as i}from"./vendor-maps-o5xcrE5S.js";import a from"./DeliveryBoyRegister-CTkGE9Rt.js";e();var o={name:`DeliveryBoyDetails`,components:{DeliveryBoyRegister:a}};function s(e,i,a,o,s,c){let l=r(`delivery-boy-register`);return n(),t(l,{mode:`details`})}var c=i(o,[[`render`,s]]);export{c as default};

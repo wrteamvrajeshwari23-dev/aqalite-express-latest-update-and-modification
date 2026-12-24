@@ -8,11 +8,8 @@
                 <div class="card settings-section-card">
                     <div class="card-body text-center py-5">
                         <i class="fas fa-lock demo-icon" aria-hidden="true"></i>
-                        <h5 class="mt-3 mb-2" dir="auto">{{ __('activity_log_hidden_in_demo_title', 'The activity log is
-                            hidden in the demo') }}</h5>
-                        <p class="demo-text mb-0" dir="auto">{{ __('activity_log_hidden_in_demo_text', 'The activity log
-                            is not available in the demo.It records visitors\' sign-ins and actions, so it is hidden
-                            here. Thank you for understanding.') }}</p>
+                        <h5 class="mt-3 mb-2" dir="auto">{{ __('activity_log_hidden_in_demo_title', 'The activity log is hidden in the demo') }}</h5>
+                        <p class="demo-text mb-0" dir="auto">{{ __('activity_log_hidden_in_demo_text', 'The activity log is not available in the demo.It records visitors\' sign-ins and actions, so it is hidden here. Thank you for understanding.') }}</p>
                     </div>
                 </div>
             </section>
