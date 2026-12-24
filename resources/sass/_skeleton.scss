@@ -1,0 +1,377 @@
+/* ==========================================================================
+   Loading feedback: skeleton placeholders + the top progress bar.
+   Components: resources/js/components/skeleton/*, bar: resources/js/utils/loadingFeedback.js.
+   Colours come from the theme tokens (text / surface / primary), so they follow light and dark
+   mode and the active module palette.
+   ========================================================================== */
+
+.sk {
+    --sk-base: color-mix(in srgb, var(--ui-text, #1f2937) 8%, transparent);
+    --sk-shine: color-mix(in srgb, var(--ui-text, #1f2937) 14%, transparent);
+    display: block;
+    width: 100%;
+    height: 0.75rem;
+    border-radius: var(--ui-radius-sm, 6px);
+    background-color: var(--sk-base);
+    background-image: linear-gradient(90deg, transparent 0, var(--sk-shine) 50%, transparent 100%);
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    background-position: 150% 0;
+    animation: sk-shimmer 1.4s ease-in-out infinite;
+}
+
+.sk--circle {
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+@keyframes sk-shimmer {
+    from { background-position: 150% 0; }
+    to { background-position: -50% 0; }
+}
+
+.sk-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+/* Table rows */
+.sk-table {
+    width: 100%;
+    padding: 0.25rem 0;
+}
+
+.sk-table__row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--ui-border, rgba(0, 0, 0, 0.08));
+}
+
+.sk-table__row:last-child {
+    border-bottom: 0;
+}
+
+.sk-table__row--head {
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+    background: var(--ui-surface-muted, transparent);
+}
+
+.sk-table__cell {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+/* inside a busy <b-table> cell: the table already supplies padding and the row line */
+.b-table-busy-slot > td {
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+.b-table-busy-slot > td .sk-table {
+    padding: 0;
+}
+
+.b-table-busy-slot:hover > td {
+    background: transparent !important;
+}
+
+/* Cards / tiles */
+.sk-card {
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid var(--ui-border, rgba(0, 0, 0, 0.08));
+    border-radius: var(--ui-radius-lg, 12px);
+    background: var(--ui-surface, transparent);
+}
+
+.sk-card--media {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.sk-card__media {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--ui-radius, 8px);
+}
+
+/* Avatar lists */
+.sk-list__row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0;
+}
+
+.sk-list__row + .sk-list__row {
+    border-top: 1px solid var(--ui-border, rgba(0, 0, 0, 0.08));
+}
+
+/* Bar chart */
+/* Bar chart: same frame as the ApexCharts bar charts (label column, plot area, x labels below). */
+.sk-chart {
+    position: relative;
+    display: flex;
+    box-sizing: border-box;
+    /* measured on the dashboard sales chart: plot 30px from the top, baseline 56px from the bottom */
+    padding: 30px 21px 56px 0;
+    overflow: hidden;
+}
+
+.sk-chart__yaxis {
+    position: relative;
+    flex: 0 0 var(--sk-chart-axis);
+}
+
+.sk-chart__ylabel {
+    position: absolute;
+    right: 10px;
+    max-width: 63px;
+    transform: translateY(-50%);
+}
+
+.sk-chart__plot {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: flex-end;
+    min-width: 0;
+}
+
+.sk-chart__grid {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    /* 4px dashes like the chart's gridlines (border-style dashed draws longer, fainter dashes) */
+    background: repeating-linear-gradient(90deg, var(--ui-border-strong, rgba(0, 0, 0, 0.14)) 0 4px, transparent 4px 8px);
+}
+
+.sk-chart__grid--base {
+    background: var(--ui-border-strong, rgba(0, 0, 0, 0.14));
+}
+
+.sk-chart__slot {
+    position: relative;
+    flex: 1 1 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 100%;
+}
+
+.sk-chart__bar {
+    position: relative;
+    z-index: 1;
+    border-radius: 4px 4px 0 0;
+}
+
+.sk-chart__xlabel {
+    position: absolute;
+    top: calc(100% + 15px);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Page-level panels */
+.sk-page__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.sk-panel {
+    padding: 1.25rem;
+    border: 1px solid var(--ui-border, rgba(0, 0, 0, 0.08));
+    border-radius: var(--ui-radius-lg, 12px);
+    background: var(--ui-surface, transparent);
+}
+
+.sk-panel--flush {
+    padding: 0;
+    overflow: hidden;
+}
+
+.sk-panel__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    border-bottom: 1px solid var(--ui-border, rgba(0, 0, 0, 0.08));
+}
+
+/* ---------- Top progress bar ---------- */
+.app-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 20000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease 0.15s;
+}
+
+.app-progress.is-active {
+    opacity: 1;
+    transition-delay: 0s;
+}
+
+.app-progress__bar {
+    width: 100%;
+    height: 100%;
+    background: var(--theme-primary-500, var(--bs-primary));
+    box-shadow: 0 0 8px color-mix(in srgb, var(--theme-primary-500, var(--bs-primary)) 60%, transparent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.25s ease;
+}
+
+[dir="rtl"] .app-progress__bar {
+    transform-origin: right center;
+}
+
+/* While something the user started is still running, the pointer says so. */
+html.app-busy,
+html.app-busy body {
+    cursor: progress;
+}
+
+/* Instant "pressed" feedback on buttons; disabled buttons look and feel inert. */
+.btn:not(:disabled):not(.disabled):active {
+    transform: translateY(1px) scale(0.98);
+}
+
+/* A native button that is disabled while its request runs: "not now" pointer, not a dead click. */
+button.btn:disabled {
+    cursor: not-allowed;
+    pointer-events: auto;
+}
+
+button.btn:disabled:has(.spinner-border) {
+    cursor: progress;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sk {
+        animation: none;
+        background-image: none;
+    }
+
+    .app-progress__bar {
+        transition: none;
+    }
+
+    .btn:not(:disabled):not(.disabled):active {
+        transform: none;
+    }
+}
+
+/* Placeholder cell inside a busy table row (BTableCompat): as tall as the real content was. */
+.sk-cell {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 2.5rem;
+}
+
+.b-table-skeleton tbody tr,
+.b-table-skeleton tbody tr:hover > td {
+    cursor: default;
+}
+
+/* Inline value placeholder (<skeleton-value>): exactly one line box of the surrounding text. */
+.sk-inline {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: baseline;
+}
+
+.sk-inline::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0.22em;
+    bottom: 0.22em;
+    border-radius: var(--ui-radius-sm, 6px);
+    background-color: color-mix(in srgb, var(--ui-text, #1f2937) 8%, transparent);
+    background-image: linear-gradient(90deg, transparent 0, color-mix(in srgb, var(--ui-text, #1f2937) 14%, transparent) 50%, transparent 100%);
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    background-position: 150% 0;
+    animation: sk-shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sk-inline::before {
+        animation: none;
+        background-image: none;
+    }
+}
+
+/* Placeholder trend pill on the dashboard performance cards (same box as .dash-trend). */
+.dash-trend.sk-trend {
+    min-width: 46px;
+    background: color-mix(in srgb, var(--ui-text, #1f2937) 8%, transparent);
+}
+
+.sk-trend__icon {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+}
+
+/* Ghost skeleton (<skeleton-ghost>): the real markup with the data taken out. */
+.sk-ghost {
+    display: contents;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* no overflow:hidden here - it would move the inline-block's baseline and grow the line */
+.sk-ghost .sk-inline {
+    max-width: 100%;
+}
+
+.sk-ghost select,
+.sk-ghost input,
+.sk-ghost textarea {
+    color: transparent;
+    opacity: 1;
+}
+
+.sk-ghost .badge,
+.sk-ghost [class*="status-pill"],
+.sk-ghost [class*="badge"] {
+    background: color-mix(in srgb, var(--ui-text, #1f2937) 8%, transparent) !important;
+    border-color: transparent !important;
+}
+
+.sk-ghost .btn,
+.sk-ghost button,
+.sk-ghost [class*="btn-"] {
+    background: color-mix(in srgb, var(--ui-text, #1f2937) 8%, transparent) !important;
+    border-color: transparent !important;
+    color: transparent !important;
+    box-shadow: none !important;
+}
+
+.sk-ghost .btn .sk-inline::before,
+.sk-ghost button .sk-inline::before {
+    display: none;
+}
+
+.sk-ghost input[type="checkbox"],
+.sk-ghost input[type="radio"] {
+    opacity: 0.35;
+}

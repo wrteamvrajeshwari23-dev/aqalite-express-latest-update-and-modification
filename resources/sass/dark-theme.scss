@@ -1,0 +1,53 @@
+.theme-switcher-wrap {
+    with:100%;
+    text-align:right;
+
+    .theme-switcher {
+        display: inline-block;
+        cursore: pointer;
+
+        .switch-path {
+            background-color: var(--theme-neutral-300);
+
+            .switch-handle {
+                background-color: var(--theme-neutral-400);
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                transition: all 0.3s ease-in-out;
+            }
+        } &.active {
+            .switch-path {
+                background-color: var(--theme-neutral-600);
+            }
+            .switch-handle {
+              background-color: var(--theme-success-500);
+              transform: translateX(20px);
+            }
+        }
+
+    }
+}
+
+/* Sortable table headers (bootstrap-vue b-table): the built-in sort arrows are black SVGs, which
+   disappear on dark table headers. Same shapes with white fill so the arrows stay visible. */
+body.theme-dark .table.b-table > thead > tr > [aria-sort=none],
+body.theme-dark .table.b-table > tfoot > tr > [aria-sort=none] {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='101' height='101' view-box='0 0 101 101' preserveAspectRatio='none'%3e%3cpath fill='white' opacity='.4' d='M51 1l25 23 24 22H1l25-22zM51 101l25-23 24-22H1l25 22z'/%3e%3c/svg%3e");
+}
+body.theme-dark .table.b-table > thead > tr > [aria-sort=ascending],
+body.theme-dark .table.b-table > tfoot > tr > [aria-sort=ascending] {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='101' height='101' view-box='0 0 101 101' preserveAspectRatio='none'%3e%3cpath fill='white' d='M51 1l25 23 24 22H1l25-22z'/%3e%3cpath fill='white' opacity='.4' d='M51 101l25-23 24-22H1l25 22z'/%3e%3c/svg%3e");
+}
+body.theme-dark .table.b-table > thead > tr > [aria-sort=descending],
+body.theme-dark .table.b-table > tfoot > tr > [aria-sort=descending] {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='101' height='101' view-box='0 0 101 101' preserveAspectRatio='none'%3e%3cpath fill='white' opacity='.4' d='M51 1l25 23 24 22H1l25-22z'/%3e%3cpath fill='white' d='M51 101l25-23 24-22H1l25 22z'/%3e%3c/svg%3e");
+}
+
+/* Google Maps info windows keep a white background in dark mode, so the light
+   theme text color inherited from the body made their content invisible. */
+body.theme-dark .gm-style .gm-style-iw-c,
+body.theme-dark .gm-style .gm-style-iw-d,
+body.theme-dark .gm-style .gm-style-iw-d * {
+    color: #202124 !important;
+}

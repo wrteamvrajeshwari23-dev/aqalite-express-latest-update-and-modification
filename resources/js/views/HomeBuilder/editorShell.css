@@ -1,0 +1,317 @@
+/* Shared 3-column builder shell: top bar, section list, preview column, config
+   panel, loading skeleton. Used by HomeBuilderEditor and PageBuilderEditor. */
+
+.hb-editor {
+    padding: .5rem;
+}
+/* Publish/save bar sticks just under the app header while the page scrolls. */
+.hb-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: .6rem;
+    padding: .55rem .75rem;
+    margin-bottom: .75rem;
+    flex-wrap: wrap;
+    position: sticky;
+    top: var(--ui-header-h, 64px);
+    z-index: 7;
+}
+/* Editing note + category tabs stick right below the top bar (header + topbar
+   height), so they don't slide under the app header. */
+.hb-subhead {
+    background: var(--ui-surface);
+    padding-top: .35rem;
+}
+.hb-name-input {
+    width: 240px;
+    font-weight: 600;
+}
+
+/* ---- Top bar: one height (38px), icons inline with labels ---- */
+.hb-tb-left, .hb-tb-right { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+.hb-tb-left { flex: 1 1 auto; }
+.hb-tb-right { margin-left: auto; }
+/* Module · type chip only where there is room; the module is in the app header anyway. */
+.hb-meta-wide { display: none !important; }
+@media (min-width: 1600px) { .hb-meta-wide { display: inline-flex !important; } }
+.hb-tb-back {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    transition: border-color .15s, color .15s;
+}
+.hb-tb-back:hover { border-color: var(--theme-primary-500); color: var(--theme-primary-500); }
+.hb-topbar .hb-name-input {
+    width: clamp(160px, 18vw, 240px);
+    height: 38px !important;
+    min-height: 38px !important;
+    border-radius: 10px !important;
+    font-size: 14px !important;
+    font-weight: 700;
+    padding: 0 12px !important;
+}
+.hb-tb-status {
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.hb-tb-status i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.hb-tb-status.is-live {
+    color: var(--theme-success-600, #15803d);
+    background: color-mix(in srgb, var(--theme-success-500, #22c55e) 13%, var(--ui-surface));
+}
+.hb-tb-status.is-draft {
+    color: var(--theme-warning-700, #b45309);
+    background: color-mix(in srgb, var(--theme-warning-500, #f59e0b) 15%, var(--ui-surface));
+}
+/* Draft / Published: one segmented control. */
+.hb-tb-seg {
+    display: inline-flex;
+    height: 38px;
+    padding: 3px;
+    gap: 2px;
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    background: var(--ui-surface-muted);
+}
+.hb-tb-seg button {
+    border: 0;
+    border-radius: 7px;
+    padding: 0 14px;
+    background: transparent;
+    color: var(--ui-text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color .15s, color .15s, box-shadow .15s;
+}
+.hb-tb-seg button:hover { color: var(--ui-text); }
+.hb-tb-seg button.is-on {
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .08), 0 0 0 1px var(--ui-border);
+}
+.hb-tb-divider { width: 1px; height: 24px; background: var(--ui-border); margin: 0 .15rem; }
+.hb-tb-btn {
+    height: 38px;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 0 14px;
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: border-color .15s, color .15s, background-color .15s;
+}
+.hb-tb-btn svg { flex-shrink: 0; display: inline-block; }
+.hb-tb-btn.is-icon { width: 38px; padding: 0; justify-content: center; }
+.hb-tb-btn.is-active {
+    border-color: var(--theme-primary-500);
+    color: var(--theme-primary-500);
+    background: color-mix(in srgb, var(--theme-primary-500) 10%, var(--ui-surface));
+}
+.hb-tb-btn:hover:not(:disabled) { border-color: var(--theme-primary-500); color: var(--theme-primary-500); }
+.hb-tb-btn:disabled { opacity: .55; cursor: not-allowed; }
+.hb-tb-btn.is-primary {
+    background: var(--theme-primary-500);
+    border-color: var(--theme-primary-500);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--theme-primary-500) 35%, transparent);
+}
+.hb-tb-btn.is-primary:hover:not(:disabled) {
+    background: var(--theme-primary-600, var(--theme-primary-500));
+    border-color: var(--theme-primary-600, var(--theme-primary-500));
+    color: #fff;
+}
+
+.hb-sections {
+    min-height: 80px;
+}
+.hb-plat-toggles { display: inline-flex; gap: 2px; }
+.hb-plat-btn {
+    font-size: .64rem; line-height: 1; padding: 4px 7px;
+    border: 1px solid var(--ui-border); background: var(--ui-surface);
+    color: var(--ui-text-muted); border-radius: .3rem; cursor: pointer;
+}
+.hb-plat-btn.on { border-color: var(--theme-primary-500); background: color-mix(in srgb, var(--theme-primary-500) 12%, transparent); color: var(--theme-primary-500); font-weight: 600; }
+.hb-plat-btn:disabled { cursor: default; opacity: .9; }
+/* Row menu button only tints on hover; the caret would crowd a 15px icon. */
+.hb-row-menu .dropdown-toggle::after {
+    display: none;
+}
+.hb-row-menu .btn:hover {
+    color: var(--ui-text) !important;
+}
+.hb-drag-ghost {
+    opacity: .5;
+}
+
+.hb-preview-sticky {
+    width: 100%;
+    min-width: 0;
+    position: sticky;
+    /* Stick below the homelayout top bar (app header + top bar height), so the
+       preview lines up with the builder's note/tabs, not the system header. */
+    top: calc(var(--ui-header-h, 64px) + 3.4rem);
+}
+
+.hb-page-loader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+}
+/* Loading skeleton shaped like the builder. */
+.hb-skel-row {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .7rem .85rem;
+    border: 1px solid var(--ui-border);
+    border-radius: .6rem;
+    margin-bottom: .5rem;
+    background: var(--ui-surface);
+}
+.hb-skel-grip { width: 14px; height: 18px; border-radius: 3px; flex: none; }
+.hb-skel-dot { width: 18px; height: 18px; border-radius: 50%; flex: none; }
+.hb-skel-add { height: 44px; border-radius: .6rem; margin-top: .25rem; }
+.hb-skel-preview { height: 560px; border-radius: 1.2rem; }
+.hb-skel-config {
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: .7rem;
+    padding: 1rem;
+}
+.hb-skel-field { margin-bottom: 1rem; }
+.hb-skel-input { height: 40px; border-radius: .4rem; }
+
+.hb-sec-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: .45rem .5rem; margin-bottom: .4rem;
+    border: 1px solid var(--ui-border); border-radius: .5rem;
+    background: var(--ui-surface, #fff); cursor: pointer;
+    transition: border-color .15s, box-shadow .15s;
+}
+.hb-sec-row:hover { border-color: var(--theme-primary-500); }
+.hb-sec-row.active { border-color: var(--theme-primary-500); box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-primary-500) 15%, transparent); }
+.hb-sec-row.inactive { opacity: .55; }
+.hb-row-grip { cursor: grab; color: var(--ui-text-muted); display: inline-flex; flex: 0 0 auto; }
+.hb-sec-row-icon { color: var(--theme-primary-500); display: inline-flex; flex: 0 0 auto; }
+.hb-sec-row-title { font-size: .82rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+.hb-config-panel {
+    border: 1px solid var(--ui-border); border-radius: .6rem;
+    background: var(--ui-surface, #fff); padding: .75rem;
+    position: sticky; top: calc(var(--ui-header-h, 64px) + 4rem);
+    max-height: calc(100vh - var(--ui-header-h, 64px) - 5rem); overflow: auto;
+    /* Keep the scrollbar's space: a scrollbar appearing (e.g. when a dropdown makes room) must not narrow the cards */
+    scrollbar-gutter: stable;
+}
+.hb-config-head { display: flex; align-items: center; gap: .5rem; padding-bottom: .5rem; margin-bottom: .5rem; border-bottom: 1px solid var(--ui-border); }
+.hb-config-empty {
+    padding: 3rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+
+@media (max-width: 1199.98px) {
+    .hb-config-panel { position: static; max-height: none; }
+    .hb-preview-sticky { position: static !important; }
+}
+/* Wide screens: the top bar stays one row (the name field gives way), so nothing hides behind the category bar. */
+@media (min-width: 1500px) {
+    .hb-topbar { flex-wrap: nowrap; }
+    .hb-tb-right { flex: 0 0 auto; }
+    .hb-topbar .hb-name-input { flex: 0 1 240px; min-width: 120px; }
+}
+/* Responsive top bar: the two groups stack full-width and wrap their buttons. */
+@media (max-width: 767.98px) {
+    .hb-topbar { gap: .5rem; }
+    .hb-topbar > div { width: 100%; flex-wrap: wrap; }
+    .hb-topbar .hb-tb-btn, .hb-topbar .hb-tb-seg { flex: 0 1 auto; }
+    .hb-tb-left, .hb-tb-right { flex-wrap: wrap; }
+    .hb-tb-divider { display: none; }
+    .hb-name-input { width: auto !important; flex: 1 1 140px; }
+    .hb-subhead { position: static; }
+    /* The wrapped bar is several rows tall: stuck under the header it would cover most of a phone screen. */
+    .hb-topbar { position: static; }
+    .hb-topbar .hb-name-input { width: auto !important; min-width: 0; }
+    .hb-tb-right { margin-left: 0; }
+    .hb-topbar .hb-tb-right > .hb-tb-seg,
+    .hb-topbar .hb-tb-right > .hb-tb-btn:not(.is-icon) { flex: 1 1 auto; justify-content: center; }
+    .hb-tb-seg button { flex: 1 1 auto; }
+}
+
+/* 3 columns: sections | preview (centre, fills) | settings (fixed, right).
+   A fixed settings width keeps every field a sensible size instead of stretching across the screen. */
+.hb-grid { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+.hb-col-list { flex: 0 0 290px; width: 290px; min-width: 0; }
+/* Own stacking layer: the device's sticky app header and island (z-index 9 to 20) must not paint over the top bar,
+   the category bar or the settings panel. */
+.hb-col-preview { position: relative; z-index: 0; isolation: isolate; }
+.hb-col-preview { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.hb-col-config { flex: 0 0 470px; width: 470px; min-width: 0; }
+/* >= 1200px: the preview column is as wide as the selected device needs; the settings column
+   takes everything that is left (its cards flow into two columns when there is room). */
+@media (min-width: 1200px) {
+    .hb-grid { flex-wrap: nowrap; }
+    .hb-grid.is-dev-app .hb-col-preview { flex: 0 0 330px; width: 330px; }
+    .hb-grid.is-dev-tablet .hb-col-preview { flex: 0 0 480px; width: 480px; }
+    .hb-grid.is-dev-web .hb-col-preview { flex: 1.4 1 0; width: auto; }
+    .hb-grid[class*="is-dev-"] .hb-col-config { flex: 1 1 0; width: auto; min-width: 420px; }
+}
+@media (min-width: 1200px) and (max-width: 1499.98px) {
+    .hb-col-list { flex-basis: 260px; width: 260px; }
+    .hb-grid.is-dev-tablet .hb-col-preview { flex-basis: 440px; width: 440px; }
+}
+/* 1200–1399px with the sidebar open: three columns do not fit at their usual widths. Narrow the first two, and let the
+   settings drop to a full-width row when the chosen device leaves them no room. */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+    .hb-grid { flex-wrap: wrap; }
+    .hb-col-list { flex-basis: 260px; width: 260px; }
+    .hb-grid.is-dev-app .hb-col-preview { flex-basis: 290px; width: 290px; }
+    .hb-grid.is-dev-web .hb-col-preview { flex: 1 1 520px; }
+    .hb-grid[class*="is-dev-"] .hb-col-config { min-width: 330px; }
+}
+/* The settings panel is a size container: its content adapts to the panel width, not the window. */
+.hb-config-panel { container-type: inline-size; }
+/* 700–1199px: sections + preview side by side, config full-width below. */
+@media (min-width: 700px) and (max-width: 1199.98px) {
+    .hb-grid { flex-direction: row; flex-wrap: wrap; }
+    .hb-col-list { flex: 0 0 280px; width: 280px; }
+    .hb-col-preview { flex: 1 1 auto; align-self: flex-start; }
+    .hb-col-config { flex: 1 1 100%; width: 100%; min-width: 100%; }
+}
+/* < 700px: everything stacked. */
+@media (max-width: 699.98px) {
+    .hb-grid { flex-direction: column; flex-wrap: nowrap; }
+    .hb-col { flex: 1 1 auto !important; width: 100% !important; }
+    .hb-col-preview { align-self: stretch; }
+}
+

@@ -1,0 +1,1 @@
+.img-crop{direction:ltr;height:min(55vh,400px)}.img-crop img{max-width:100%;display:block}.img-crop__hint{color:var(--ui-text-muted);margin:12px 0 0;font-size:13px}.img-crop .cropper-view-box{outline-color:var(--theme-primary-500)}.img-crop .cropper-point,.img-crop .cropper-line{background-color:var(--theme-primary-500)}

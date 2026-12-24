@@ -1,0 +1,262 @@
+// SweetAlert2 dialogs (confirm / alert) follow the panel theme: module colour, light and dark mode.
+// Same look as the order page's cancel-item modal: tinted icon, 16-18px heading, muted text,
+// a neutral outline button for the safe choice and the module colour for the action.
+
+// Declared on body (not :root): the panel sets its theme variables on body, which carries theme-dark.
+body {
+    --swal2-background: var(--ui-surface);
+    --swal2-color: var(--ui-text);
+    --swal2-border: 1px solid var(--ui-border);
+    --swal2-border-radius: var(--ui-radius-lg);
+    --swal2-width: 420px;
+    --swal2-padding: 28px 24px 22px;
+    --swal2-icon-zoom: 0.7;
+    --swal2-backdrop: rgba(0, 0, 0, 0.55);
+    --swal2-actions-margin: 22px auto 0;
+    --swal2-confirm-button-background-color: var(--theme-primary-500);
+    --swal2-confirm-button-color: #fff;
+    --swal2-confirm-button-border-radius: var(--ui-radius);
+    --swal2-cancel-button-background-color: var(--ui-surface);
+    --swal2-cancel-button-color: var(--ui-text);
+    --swal2-cancel-button-border-radius: var(--ui-radius);
+    --swal2-deny-button-background-color: var(--theme-error-500);
+    --swal2-deny-button-border-radius: var(--ui-radius);
+    --swal2-action-button-focus-box-shadow: 0 0 0 3px var(--ui-primary-soft);
+    --swal2-input-background: var(--ui-surface);
+    --swal2-input-border: 1px solid var(--ui-border-strong);
+    --swal2-input-border-radius: var(--ui-radius);
+    --swal2-validation-message-background: var(--ui-surface-muted);
+    --swal2-validation-message-color: var(--ui-text);
+
+    // Motion: a short fade + lift instead of the default 50px drop; closes even faster.
+    --swal2-show-animation: panel-swal-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+    --swal2-hide-animation: panel-swal-out 0.12s ease-in forwards;
+    --swal2-backdrop-transition: background-color 0.18s ease-out;
+    --swal2-toast-show-animation: panel-swal-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+    --swal2-toast-hide-animation: panel-swal-out 0.12s ease-in forwards;
+}
+
+@keyframes panel-swal-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes panel-swal-out {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+}
+
+@keyframes panel-swal-icon-in {
+    from {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes panel-swal-mark-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Icons settle in just after the popup (no 3D flip); success / error keep their quick stroke drawing.
+.swal2-container .swal2-icon.swal2-icon-show {
+    animation: panel-swal-icon-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s both;
+}
+
+.swal2-container .swal2-icon.swal2-icon-show .swal2-icon-content {
+    animation: panel-swal-mark-in 0.3s ease-out 0.12s both;
+}
+
+.swal2-container .swal2-icon.swal2-success.swal2-icon-show .swal2-success-line-tip {
+    animation-duration: 0.45s;
+}
+
+.swal2-container .swal2-icon.swal2-success.swal2-icon-show .swal2-success-line-long {
+    animation-duration: 0.45s;
+}
+
+.swal2-container .swal2-icon.swal2-error.swal2-icon-show .swal2-x-mark {
+    animation-duration: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        --swal2-show-animation: none;
+        --swal2-hide-animation: none;
+        --swal2-toast-show-animation: none;
+        --swal2-toast-hide-animation: none;
+    }
+
+    .swal2-container .swal2-icon.swal2-icon-show,
+    .swal2-container .swal2-icon.swal2-icon-show *,
+    .swal2-container .swal2-styled {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+.swal2-container .swal2-popup {
+    box-shadow: var(--ui-shadow-lg);
+    font-family: var(--ui-font);
+}
+
+.swal2-container .swal2-title {
+    padding: 8px 0 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 26px;
+    color: var(--ui-heading) !important;
+}
+
+.swal2-container .swal2-html-container {
+    margin: 6px 0 0;
+    padding: 0 8px;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--ui-text-muted) !important;
+}
+
+.swal2-container .swal2-icon {
+    margin: 4px auto 6px;
+}
+
+// Outline icons become a soft tinted disc in the matching theme colour.
+.swal2-container .swal2-icon.swal2-warning {
+    border-color: transparent;
+    background: var(--theme-warn-50);
+    color: var(--theme-warn-600);
+}
+
+.swal2-container .swal2-icon.swal2-info {
+    border-color: transparent;
+    background: var(--theme-info-50);
+    color: var(--theme-info-600);
+}
+
+.swal2-container .swal2-icon.swal2-question {
+    border-color: transparent;
+    background: var(--ui-primary-soft);
+    color: var(--theme-primary-600);
+}
+
+.swal2-container .swal2-icon .swal2-icon-content {
+    font-weight: 700;
+}
+
+// Success / error keep their animated marks, drawn in the theme colours.
+.swal2-container .swal2-icon.swal2-success {
+    border-color: var(--theme-success-500);
+    color: var(--theme-success-500);
+}
+
+.swal2-container .swal2-icon.swal2-success [class^='swal2-success-line'] {
+    background-color: var(--theme-success-500);
+}
+
+.swal2-container .swal2-icon.swal2-success .swal2-success-ring {
+    border-color: color-mix(in srgb, var(--theme-success-500) 30%, transparent);
+}
+
+.swal2-container .swal2-icon.swal2-error {
+    border-color: var(--theme-error-500);
+    color: var(--theme-error-500);
+}
+
+.swal2-container .swal2-icon.swal2-error [class^='swal2-x-mark-line'] {
+    background-color: var(--theme-error-500);
+}
+
+// Buttons: same size and shape as the panel's buttons; the safe choice (cancel) comes first.
+.swal2-container .swal2-actions {
+    gap: 10px;
+}
+
+.swal2-container .swal2-styled {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 96px;
+    height: 38px;
+    margin: 0;
+    padding: 0 18px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: var(--ui-radius) !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.swal2-container .swal2-styled:active {
+    transform: scale(0.97);
+}
+
+.swal2-container .swal2-styled.swal2-confirm {
+    border: 1px solid var(--theme-primary-500);
+    background-color: var(--theme-primary-500) !important;
+    color: #fff !important;
+}
+
+.swal2-container .swal2-styled.swal2-confirm:hover {
+    border-color: var(--theme-primary-600);
+    background-color: var(--theme-primary-600) !important;
+}
+
+/* Destructive confirms (Reject, Delete, Deactivate) pass confirmButtonColor: 'var(--theme-error-500)'. SweetAlert2 writes
+   it as an inline style, which the primary !important rules above would hide: keep the error colour for those buttons. */
+.swal2-container .swal2-styled.swal2-confirm[style*="--theme-error"] {
+    border-color: var(--theme-error-500);
+    background-color: var(--theme-error-500) !important;
+}
+
+.swal2-container .swal2-styled.swal2-confirm[style*="--theme-error"]:hover {
+    border-color: var(--theme-error-600);
+    background-color: var(--theme-error-600) !important;
+}
+
+.swal2-container .swal2-styled.swal2-cancel {
+    order: -1;
+    border: 1px solid var(--ui-border-strong);
+    background-color: var(--ui-surface) !important;
+    color: var(--ui-text) !important;
+}
+
+.swal2-container .swal2-styled.swal2-cancel:hover {
+    background-color: var(--ui-surface-muted) !important;
+    color: var(--ui-heading) !important;
+}
+
+.swal2-container .swal2-styled.swal2-deny {
+    border: 1px solid var(--theme-error-500);
+    background-color: var(--theme-error-500) !important;
+    color: #fff !important;
+}
+
+.swal2-container .swal2-styled:focus-visible {
+    box-shadow: 0 0 0 3px var(--ui-primary-soft) !important;
+}

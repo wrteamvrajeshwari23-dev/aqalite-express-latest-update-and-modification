@@ -1,0 +1,21 @@
+/* Crop popup (utils/imageCrop.js) */
+.img-crop {
+    height: min(55vh, 400px);
+    direction: ltr; /* the crop tool positions itself from the left */
+}
+.img-crop img {
+    display: block;
+    max-width: 100%;
+}
+.img-crop__hint {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--ui-text-muted);
+}
+.img-crop .cropper-view-box {
+    outline-color: var(--theme-primary-500);
+}
+.img-crop .cropper-point,
+.img-crop .cropper-line {
+    background-color: var(--theme-primary-500);
+}

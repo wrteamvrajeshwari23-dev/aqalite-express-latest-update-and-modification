@@ -1,0 +1,1 @@
+async function e(e,{limit:t=200,max:n=1e4}={}){let r=[];for(let i=1;r.length<n;i+=1){let{rows:n,total:a}=await e({limit:t,page:i,offset:(i-1)*t}),o=Array.isArray(n)?n:[];if(r.push(...o),o.length<t||Number(a)>0&&r.length>=Number(a))break}return r.slice(0,n)}export{e as t};

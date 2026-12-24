@@ -1,0 +1,899 @@
+/* Order details page layout, shared by ViewOrder.vue and ViewSelfPickupOrder.vue (loaded scoped). */
+:deep(.cancel-item-btn svg path),
+:deep(.cancel-item-btn:hover svg path) {
+    fill: var(--theme-error-500) !important;
+}
+
+/* ===== Order detail layout ===== */
+.modern-page-title {
+    font-family: var(--ui-font);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 28px;
+    color: var(--ui-heading);
+}
+
+.order-meta-bar {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    padding-top: 12px;
+    border-top: 1px solid var(--ui-border);
+    font-family: var(--ui-font);
+    font-size: 13px;
+    line-height: 20px;
+}
+
+.order-meta-date,
+.order-meta-seller {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.order-meta-bar i {
+    color: var(--ui-text-muted);
+    font-size: 13px;
+}
+
+.card {
+    border: 1px solid var(--ui-border) !important;
+    border-radius: var(--ui-radius-lg) !important;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.item-count-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: var(--ui-radius-sm);
+    background-color: var(--ui-surface-muted);
+    border: 1px solid var(--ui-border);
+    color: var(--ui-text);
+    font-weight: 600;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+body.theme-dark .item-count-badge {
+    background-color: var(--theme-neutral-700) !important;
+    border-color: var(--theme-neutral-600) !important;
+    color: var(--theme-neutral-100) !important;
+}
+
+.cancel-item-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--ui-radius);
+    border: 1px solid color-mix(in srgb, var(--theme-error-500) 30%, transparent) !important;
+    background: var(--theme-error-50);
+    color: var(--theme-error-500);
+}
+
+.cancel-item-btn:hover {
+    background: color-mix(in srgb, var(--theme-error-500) 18%, transparent);
+}
+
+.delivery-time-box {
+    padding: 10px 12px;
+    background: var(--theme-error-50);
+    border: 1px solid var(--theme-error-200);
+    border-radius: var(--ui-radius);
+}
+
+body.theme-dark .delivery-time-box {
+    background: color-mix(in srgb, var(--theme-error-500) 15%, transparent) !important;
+    border-color: color-mix(in srgb, var(--theme-error-500) 30%, transparent) !important;
+}
+
+.order-notes-box {
+    background-color: var(--theme-info-50);
+    border-inline-start: 3px solid var(--theme-info-500);
+    border-radius: var(--ui-radius);
+    padding: 12px 14px;
+    text-align: start;
+}
+
+.order-notes-text {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--ui-text);
+}
+
+@media (max-width: 575.98px) {
+    .order-header-card {
+        padding: 14px 16px;
+    }
+
+    .od-print-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .od-card-body {
+        padding: 16px;
+    }
+
+    .od-card-header {
+        padding: 12px 16px;
+    }
+}
+
+/* order-notes-box/title/text use hardcoded light inline colors (light-blue bg, near-black
+   text) that stay light-only - the broad dark-mode span/div text-color override further down
+   then forces near-white text onto that unchanged light-blue background, making it unreadable. */
+body.theme-dark .order-notes-box {
+    background-color: color-mix(in srgb, var(--theme-info-500) 15%, transparent) !important;
+    border-left-color: var(--theme-info-500) !important;
+}
+
+body.theme-dark .order-notes-title,
+body.theme-dark .order-notes-text {
+    color: var(--theme-neutral-100) !important;
+}
+
+/* Base text color fixes for dark mode in this component */
+body.theme-dark .modern-page-title,
+body.theme-dark .figma-text-xl-semibold,
+body.theme-dark .text-dark,
+body.theme-dark h2,
+body.theme-dark h3,
+body.theme-dark h4,
+body.theme-dark h5,
+body.theme-dark span,
+body.theme-dark th,
+body.theme-dark td,
+body.theme-dark div:not(.figma-status-pill) {
+    color: var(--theme-neutral-100) !important;
+}
+
+body.theme-dark .text-secondary,
+body.theme-dark .text-muted {
+    color: var(--theme-neutral-400) !important;
+}
+
+body.theme-dark .card-header,
+body.theme-dark .table thead,
+body.theme-dark .table thead th {
+    background-color: var(--theme-neutral-800) !important;
+    border-top-color: var(--theme-neutral-700) !important;
+    border-bottom-color: var(--theme-neutral-700) !important;
+}
+
+body.theme-dark .table tbody tr td {
+    background-color: var(--theme-neutral-800) !important;
+    border-bottom: 1px solid var(--theme-neutral-700) !important;
+}
+
+body.theme-dark table.table tbody tr:hover td {
+    background-color: var(--theme-neutral-800) !important;
+}
+
+body.theme-dark .card {
+    background-color: var(--theme-neutral-800) !important;
+    border-color: var(--theme-neutral-700) !important;
+}
+
+body.theme-dark .form-select,
+body.theme-dark .form-control {
+    background-color: var(--theme-neutral-900) !important;
+    border-color: var(--theme-neutral-700) !important;
+    color: var(--theme-neutral-100) !important;
+}
+
+body.theme-dark .order-details-wrapper>div:first-child {
+    background: linear-gradient(180deg, var(--theme-neutral-800) 0%, var(--theme-neutral-900) 100%) !important;
+    border: 1px solid var(--theme-neutral-700) !important;
+}
+
+body.theme-dark .delivery-time-box div {
+    color: var(--theme-error-400) !important;
+}
+
+body.theme-dark .delivery-time-box .text-dark {
+    color: var(--theme-neutral-100) !important;
+}
+
+/* Print Order button contrast */
+body.theme-dark .btn-dark {
+    background-color: var(--theme-neutral-700) !important;
+    border-color: var(--theme-neutral-600) !important;
+}
+
+body.theme-dark .avatar-box.bg-light {
+    background-color: var(--theme-neutral-700) !important;
+    color: var(--theme-success-500) !important;
+}
+
+.figma-default-badge {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 22px !important;
+    padding: 0 8px !important;
+    background: var(--theme-success-50) !important;
+    border-radius: 8px !important;
+}
+
+.figma-default-badge span {
+    font-family: var(--ui-font) !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    line-height: 16px !important;
+    color: var(--theme-success-500) !important;
+    text-align: center !important;
+}
+
+body.theme-dark .figma-default-badge {
+    background: color-mix(in srgb, var(--theme-success-500) 15%, transparent) !important;
+}
+
+body.theme-dark .figma-default-badge span {
+    color: var(--theme-success-500) !important;
+}
+
+.normal-seller-name {
+    color: var(--Colors-Shades-Neutral-N---950, var(--theme-neutral-950)) !important;
+}
+
+body.theme-dark .normal-seller-name {
+    color: var(--theme-neutral-100) !important;
+}
+
+.db-panel-seller-name {
+    color: var(--Colors-Shades-Neutral-N---950, var(--theme-neutral-950)) !important;
+}
+
+body.theme-dark .db-panel-seller-name {
+    color: var(--theme-neutral-50) !important;
+}
+
+.normal-truck-icon {
+    color: var(--theme-neutral-950) !important;
+}
+
+body.theme-dark .normal-truck-icon {
+    color: var(--theme-neutral-100) !important;
+}
+
+.db-panel-truck-icon {
+    color: var(--theme-neutral-950) !important;
+}
+
+body.theme-dark .db-panel-truck-icon {
+    color: var(--theme-neutral-50) !important;
+}
+
+.normal-delivery-title {
+    color: var(--theme-neutral-950) !important;
+}
+
+body.theme-dark .normal-delivery-title {
+    color: var(--theme-neutral-100) !important;
+}
+
+.db-panel-delivery-title {
+    color: var(--theme-neutral-950) !important;
+}
+
+body.theme-dark .db-panel-delivery-title {
+    color: var(--theme-neutral-50) !important;
+}
+
+/* Cancel order item modal (tidy header / body / footer) */
+.figma-cancel-modal-content {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--ui-font);
+}
+
+.figma-cancel-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--ui-border);
+}
+
+.figma-cancel-modal-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+}
+
+.figma-cancel-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 20px;
+    border-top: 1px solid var(--ui-border);
+    background: var(--ui-surface);
+}
+
+.figma-cancel-title {
+    color: var(--ui-heading);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+}
+
+.figma-close-modal-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--ui-radius);
+    border: 1px solid var(--ui-border);
+    background: var(--ui-surface);
+    color: var(--ui-text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.figma-close-modal-btn:hover {
+    background: var(--ui-surface-muted);
+    color: var(--ui-heading);
+}
+
+.figma-warning-icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--theme-error-50);
+    color: var(--theme-error-500);
+}
+
+.figma-cancel-heading {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    color: var(--ui-heading);
+    margin-bottom: 4px;
+}
+
+.figma-cancel-description {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--ui-text-muted);
+    margin: 0 auto;
+    max-width: 400px;
+}
+
+.figma-cancel-input-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ui-heading);
+    margin-bottom: 6px;
+}
+
+.figma-cancel-textarea {
+    width: 100%;
+    min-height: 110px;
+    border-radius: var(--ui-radius);
+    border: 1px solid var(--ui-border-strong);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    font-size: 13px;
+    padding: 10px 12px;
+    resize: vertical;
+}
+
+.figma-cancel-textarea:focus {
+    border-color: var(--theme-error-500);
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-error-500) 15%, transparent);
+}
+
+.btn-figma-keep,
+.btn-figma-confirm {
+    height: 38px;
+    padding: 0 16px;
+    border-radius: var(--ui-radius);
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btn-figma-keep {
+    border: 1px solid var(--ui-border-strong);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+}
+
+.btn-figma-keep:hover {
+    background: var(--ui-surface-muted);
+    color: var(--ui-heading);
+}
+
+.btn-figma-confirm {
+    border: 1px solid var(--theme-error-500);
+    background: var(--theme-error-500);
+    color: var(--theme-neutral-50);
+}
+
+.btn-figma-confirm:hover {
+    background: var(--theme-error-600);
+    border-color: var(--theme-error-600);
+    color: var(--theme-neutral-50);
+}
+/* ===== Redesign: header actions, progress tracker, summary tiles, actions card ===== */
+.od-head-title {
+    min-width: 0;
+}
+
+.od-head-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.od-title-fa {
+    font-size: 15px;
+    width: 18px;
+    text-align: center;
+}
+
+/* Progress tracker (horizontal on >= 576px, vertical on phones) */
+.od-track-card .od-card-body {
+    padding: 20px 20px 18px;
+}
+
+.od-track {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: flex-start;
+    font-family: var(--ui-font);
+}
+
+.od-track-step {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 0 4px;
+}
+
+/* connector from this step to the next one; coloured once this step is complete */
+.od-track-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 17px;
+    inset-inline-start: calc(50% + 24px);
+    inset-inline-end: calc(-50% + 24px);
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ui-border-strong);
+}
+
+.od-track-step.is-done:not(:last-child)::after {
+    background: var(--theme-primary-500);
+}
+
+.od-track-dot {
+    position: relative;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--ui-border-strong);
+    background: var(--ui-surface);
+    color: var(--ui-text-subtle);
+    font-size: 14px;
+    transition: all .2s ease;
+}
+
+.od-track-step.is-done .od-track-dot {
+    background: var(--theme-primary-500);
+    border-color: var(--theme-primary-500);
+    color: #fff;
+}
+
+.od-track-step.is-current .od-track-dot {
+    background: var(--ui-primary-soft);
+    border: 2px solid var(--theme-primary-500);
+    color: var(--theme-primary-600);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--theme-primary-500) 15%, transparent);
+}
+
+.od-track-step.is-error .od-track-dot {
+    background: var(--theme-error-500);
+    border-color: var(--theme-error-500);
+    color: #fff;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--theme-error-500) 15%, transparent);
+}
+
+.od-track-step.is-warn .od-track-dot {
+    background: var(--theme-warn-500);
+    border-color: var(--theme-warn-500);
+    color: #fff;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--theme-warn-500) 15%, transparent);
+}
+
+.od-track-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.od-track-label {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    color: var(--ui-text-muted);
+    overflow-wrap: anywhere;
+}
+
+.od-track-step.is-done .od-track-label {
+    color: var(--ui-heading);
+}
+
+.od-track-step.is-current .od-track-label {
+    color: var(--theme-primary-600);
+    font-weight: 700;
+}
+
+.od-track-step.is-error .od-track-label {
+    color: var(--theme-error-600);
+    font-weight: 700;
+}
+
+.od-track-step.is-warn .od-track-label {
+    color: var(--theme-warn-700);
+    font-weight: 700;
+}
+
+.od-track-time {
+    font-size: 11px;
+    line-height: 15px;
+    color: var(--ui-text-subtle);
+}
+
+/* Summary tiles */
+.od-tiles {
+    margin-bottom: 24px;
+    justify-content: flex-start;
+}
+
+.od-tile {
+    height: 100% !important; /* equal-height tiles; global .figma-kpi-card-v2 sets height:auto !important */
+    min-height: 76px;
+    gap: 12px;
+    padding: 14px 16px !important; /* global .figma-kpi-card-v2 padding uses !important */
+    box-shadow: var(--ui-shadow);
+}
+
+.od-tile-icon {
+    width: 42px !important; /* global .figma-kpi-icon-v2 size uses !important */
+    height: 42px !important;
+    border-radius: 10px !important;
+}
+
+.od-tile-icon i {
+    font-size: 17px !important;
+}
+
+.od-tile-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-family: var(--ui-font);
+}
+
+.od-tile-label {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    color: var(--ui-text-muted);
+}
+
+.od-tile-value {
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 700;
+    color: var(--ui-heading);
+    overflow-wrap: anywhere;
+}
+
+.od-tile-value--text {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.od-tile-sub {
+    font-size: 11px;
+    line-height: 16px;
+    color: var(--ui-text-subtle);
+    overflow-wrap: anywhere;
+}
+
+/* Actions card (Order Status + Assign Delivery Partner, stacked) */
+.od-action-block + .od-action-block {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--ui-border);
+}
+
+.od-action-label {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-family: var(--ui-font);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ui-heading);
+}
+
+.od-stack-form {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.od-stack-form .form-select {
+    width: 100%;
+    height: 40px;
+}
+
+.od-stack-form .od-form-btn {
+    width: 100%;
+    height: 40px;
+}
+
+/* Contacts / maps */
+.od-person-text {
+    min-width: 0;
+}
+
+.od-contact-link {
+    color: var(--ui-heading);
+    text-decoration: none;
+    word-break: break-word;
+}
+
+.od-contact-link:hover {
+    color: var(--theme-primary-600);
+    text-decoration: underline;
+}
+
+.od-contact-link--sub {
+    color: var(--ui-text-muted);
+    font-weight: 400;
+}
+
+.od-map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: var(--ui-radius);
+}
+
+/* Items table: cancelled rows are dimmed */
+.od-row-cancelled .od-product-img {
+    opacity: .55;
+}
+
+.od-row-cancelled .od-td-num {
+    color: var(--ui-text-subtle);
+    text-decoration: line-through;
+}
+
+@media (max-width: 991.98px) {
+    .od-tile-value {
+        font-size: 16px;
+    }
+}
+
+/* Phones: vertical tracker + items as compact rows */
+@media (max-width: 575.98px) {
+    .od-head-actions {
+        width: 100%;
+    }
+
+    .od-track {
+        flex-direction: column;
+    }
+
+    .od-track-step {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: start;
+        gap: 12px;
+        padding: 0 0 18px;
+        width: 100%;
+    }
+
+    .od-track-step:last-child {
+        padding-bottom: 0;
+    }
+
+    .od-track-step:not(:last-child)::after {
+        top: 38px;
+        bottom: 2px;
+        inset-inline-start: 17px;
+        inset-inline-end: auto;
+        width: 2px;
+        height: auto;
+    }
+
+    .od-track-text {
+        padding-top: 8px;
+    }
+
+    .od-tile {
+        flex-direction: column;
+        align-items: flex-start !important; /* global kpi card centres items */
+        gap: 8px;
+        padding: 12px !important;
+    }
+
+    .od-tile-icon {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .od-tile-icon i {
+        font-size: 14px !important;
+    }
+
+    .od-items-table {
+        min-width: 0;
+    }
+
+    .od-items-table thead {
+        display: none;
+    }
+
+    .od-items-table tbody tr {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 12px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--ui-border);
+    }
+
+    .od-items-table tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .od-items-table tbody td {
+        display: block;
+        padding: 0 !important; /* overrides global .od-items-table first/last-child padding */
+        border: none;
+        text-align: start !important; /* table cells switch to stacked row layout */
+    }
+
+    .od-items-table tbody td.od-td-product {
+        flex: 1 1 100%;
+    }
+
+    .od-items-table tbody td.od-td-num {
+        flex: 1 1 0;
+        font-size: 13px;
+    }
+
+    .od-items-table tbody td.od-td-num::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        line-height: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--ui-text-subtle);
+    }
+
+    .od-items-table tbody td.od-td-action {
+        flex: 0 0 auto;
+        margin-left: auto;
+    }
+
+    /* Summary tiles: two per row (a broader phone rule elsewhere stretched them to full width) */
+    #main .od-tiles > [class*="col"] {
+        flex: 0 0 50% !important;
+        max-width: 50% !important;
+    }
+
+    /* Item rows: the shared #main table rule re-adds cell padding, which pushed the cancel button
+       onto its own line; keep price / qty / total / action on one row */
+    #main .od-items-table tbody td {
+        padding: 0 !important;
+        border: 0 !important;
+    }
+
+    #main .od-items-table tbody td.od-td-num {
+        min-width: 0;
+    }
+}
+
+/* Dark mode: the broad span/div text override above would flatten the tracker/tile text
+   hierarchy, so re-apply the token colours (needs !important to beat that rule). */
+body.theme-dark .od-track-label,
+body.theme-dark .od-tile-label {
+    color: var(--theme-neutral-300) !important;
+}
+
+body.theme-dark .od-track-time,
+body.theme-dark .od-tile-sub {
+    color: var(--theme-neutral-400) !important;
+}
+
+body.theme-dark .od-track-step.is-done .od-track-label,
+body.theme-dark .od-tile-value {
+    color: var(--theme-neutral-100) !important;
+}
+
+body.theme-dark .od-track-step.is-current .od-track-label {
+    color: var(--theme-primary-400) !important;
+}
+
+body.theme-dark .od-track-step.is-error .od-track-label {
+    color: var(--theme-error-400) !important;
+}
+
+body.theme-dark .od-track-step.is-warn .od-track-label {
+    color: var(--theme-warn-400) !important;
+}
+
+body.theme-dark .od-track-dot {
+    background: var(--theme-neutral-800);
+    border-color: var(--theme-neutral-600);
+    color: var(--theme-neutral-400) !important; /* dot is a span: beats the broad span override */
+}
+
+body.theme-dark .od-track-step.is-current .od-track-dot {
+    background: color-mix(in srgb, var(--theme-primary-500) 20%, transparent);
+    color: var(--theme-primary-400) !important;
+}
+
+body.theme-dark .od-track-step.is-done .od-track-dot,
+body.theme-dark .od-track-step.is-error .od-track-dot,
+body.theme-dark .od-track-step.is-warn .od-track-dot {
+    color: #fff !important;
+}
+
+body.theme-dark .od-track-step:not(:last-child)::after {
+    background: var(--theme-neutral-600);
+}
+
+body.theme-dark .od-track-step.is-done:not(:last-child)::after {
+    background: var(--theme-primary-500);
+}
+
+body.theme-dark .od-tile {
+    background: var(--theme-neutral-800) !important; /* global kpi card bg uses !important */
+    border-color: var(--theme-neutral-700) !important;
+}
+
+body.theme-dark .od-action-label,
+body.theme-dark .od-contact-link {
+    color: var(--theme-neutral-100) !important;
+}

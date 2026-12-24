@@ -1,0 +1,1 @@
+function e(e){if(!e)return 0;let t=e.remaining_final;return t==null||t===``?e.final_total??0:t}function t(t){return(t||[]).reduce((t,n)=>t+(parseFloat(e(n))||0),0).toFixed(2)}var n=(t,n,r)=>e(r||t&&t.item);export{e as n,t as r,n as t};

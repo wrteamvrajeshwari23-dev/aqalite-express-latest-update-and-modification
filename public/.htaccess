@@ -1,0 +1,65 @@
+# SVG files (logos, favicon, uploads under /storage): served as an image and sandboxed, so a script inside one never
+# runs when the file is opened directly on this domain. It still shows normally in <img> tags.
+<IfModule mod_headers.c>
+    <FilesMatch "(?i)\.svg$">
+        Header set Content-Type "image/svg+xml"
+        Header set X-Content-Type-Options "nosniff"
+        Header set Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    #Header set Access-Control-Allow-Origin "*"
+    #Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    #Header set Access-Control-Allow-Headers "Origin, X-Requested-With, Content-Type, Accept, Authorization, x-access-key"
+    #Header set Access-Control-Allow-Credentials true
+
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # A missing built file is a real 404, not the panel page: otherwise a request made while files are being
+    # uploaded gets HTML, which the browser then keeps as that script for a year (blank page).
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^build/ - [R=404,L]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+
+
+</IfModule>
+
+# /storage files are served directly by the web server (not Laravel), so add CORS here
+<IfModule mod_headers.c>
+    <FilesMatch "\.(svg|png|jpe?g|webp|gif)$">
+        Header set Access-Control-Allow-Origin "*"
+    </FilesMatch>
+</IfModule>
+
+# Compress text responses (API JSON, panel HTML, JS, CSS, SVG). The apps and browsers send "Accept-Encoding: gzip"
+# and unpack it automatically, so the data they receive is unchanged; only the download is smaller (the home page
+# API went from about 1.9 MB to about 75 KB). Images, PDFs and zips are already compressed and are left as they are.
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE application/json text/html text/plain text/css text/xml application/xml application/javascript text/javascript image/svg+xml
+</IfModule>
+
+# Built panel files have the content hash in their name (build/assets/app-Ab12Cd.js), so browsers may keep them
+# for a year; a new build gets new names. Apache 2.4+.
+<IfModule mod_headers.c>
+    <If "%{REQUEST_URI} =~ m#/build/assets/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+</IfModule>

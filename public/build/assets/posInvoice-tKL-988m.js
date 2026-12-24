@@ -1,0 +1,1 @@
+import{tn as e}from"./vendor-ChKJfoO2.js";function t(t,n){return e.get(t+`/pos/invoice_link/`+n).then(({data:e})=>{if(e&&e.status===1&&e.data&&e.data.url)return e.data.url;throw Error(e&&e.message||(window.__?window.__(`could_not_open_the_invoice`,`Could not open the invoice`):`Could not open the invoice`))})}export{t};

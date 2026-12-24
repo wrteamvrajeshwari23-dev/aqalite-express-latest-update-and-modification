@@ -1,0 +1,1 @@
+import{tn as e}from"./vendor-ChKJfoO2.js";var t=5e3,n=null,r=null;function i(i){return r&&Date.now()-r.at<t?Promise.resolve(r.response):n||(n=e.get(i+`/dashboard`).then(e=>(r={at:Date.now(),response:e},e)).finally(()=>{n=null}),n)}export{i as t};

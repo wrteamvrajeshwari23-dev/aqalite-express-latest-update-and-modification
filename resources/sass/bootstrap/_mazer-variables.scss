@@ -1,0 +1,139 @@
+// Mazer admin theme (v1.3) overrides for Bootstrap 5.3.
+// Only Mazer's own values live here; everything derived (tints, focus shadows, table variants)
+// is recalculated by Bootstrap from these. Values that Bootstrap 5.3 now reads from
+// var(--bs-body-bg) are pinned to white, as they were in the Bootstrap 5.1 build.
+
+// Colors
+$blue: #435ebe;
+$body-bg: #f2f7ff;
+$body-color: #607080;
+$body-secondary-color: #7c8db5; // .text-muted, form text, table captions
+$headings-color: #25396f;
+$headings-font-weight: 700;
+$font-family-base: "Nunito";
+$border-widths: (0: 0, 1: 1px, 2: 2px, 3: 3px, 4: 4px, 5: 5px);
+
+// Bootstrap 5.1 sizes (5.3 enlarged the radii and container gutter)
+$border-radius: .25rem;
+$border-radius-sm: .2rem;
+$border-radius-lg: .3rem;
+$container-padding-x: .75rem;
+
+// Bootstrap 5.1 text and border colors that 5.3 now derives from the theme variables
+$secondary-ui-color: #6c757d;
+$nav-link-disabled-color: $secondary-ui-color;
+$pagination-disabled-color: $secondary-ui-color;
+$list-group-disabled-color: $secondary-ui-color;
+$figure-caption-color: $secondary-ui-color;
+$breadcrumb-divider-color: $secondary-ui-color;
+$breadcrumb-active-color: $secondary-ui-color;
+$toast-header-color: $secondary-ui-color;
+$nav-tabs-link-active-color: #495057;
+$list-group-action-color: #495057;
+$list-group-action-hover-color: #495057;
+$dropdown-link-color: #212529;
+$dropdown-link-hover-color: #1e2125;
+$dropdown-border-color: rgba(0, 0, 0, .15);
+$card-border-color: rgba(0, 0, 0, .125);
+$accordion-border-color: rgba(0, 0, 0, .125);
+$list-group-border-color: rgba(0, 0, 0, .125);
+$modal-content-border-color: rgba(0, 0, 0, .2);
+$popover-border-color: rgba(0, 0, 0, .2);
+$offcanvas-border-color: rgba(0, 0, 0, .2);
+$toast-border-color: rgba(0, 0, 0, .1);
+$toast-header-border-color: rgba(0, 0, 0, .05);
+$popover-arrow-outer-color: rgba(0, 0, 0, .25);
+$form-range-track-bg: #dee2e6;
+$form-range-thumb-disabled-bg: #adb5bd;
+$navbar-light-color: rgba(0, 0, 0, .55);
+$navbar-light-hover-color: rgba(0, 0, 0, .7);
+$navbar-light-active-color: rgba(0, 0, 0, .9);
+$navbar-light-disabled-color: rgba(0, 0, 0, .3);
+$navbar-light-brand-color: rgba(0, 0, 0, .9);
+$navbar-light-brand-hover-color: rgba(0, 0, 0, .9);
+$navbar-light-toggler-border-color: rgba(0, 0, 0, .1);
+$tooltip-color: #fff;
+$kbd-color: #fff;
+$kbd-bg: #212529;
+$mark-bg: #fcf8e3;
+$mark-padding: .2em;
+$toast-spacing: .75rem;
+
+// z-index scale from the Bootstrap 5.1-era build (app.css layers the sidebar/header against these)
+$zindex-modal-backdrop: 1040;
+$zindex-modal: 1050;
+$zindex-popover: 1060;
+$zindex-tooltip: 1070;
+
+// Tables
+$table-color: #607080;
+$table-bg: transparent;
+$table-border-factor: .1;
+$table-border-color: #eee;
+$table-group-separator-color: #dedede;
+
+// Forms
+$input-bg: #fff;
+$input-color: #607080;
+$input-border-color: #dce7f1;
+$input-placeholder-color: #adb5bd;
+$form-check-input-bg: #fff;
+$form-check-input-width: 1.2em;
+$form-check-padding-start: 1.7em;
+$form-check-input-border: 3px solid #e1e3ea;
+$form-check-input-border-radius: .3em;
+$form-check-transition: background-color .15s ease-in-out, background-position .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+$input-group-addon-color: #526e8a;
+$input-group-addon-bg: #e6eef5;
+$form-select-indicator-padding: 1.75rem;
+$form-select-disabled-color: #6c757d;
+$form-select-feedback-icon-position: center right 2.5rem;
+$form-select-feedback-icon-padding-end: calc(.75em + 3.0625rem);
+$form-file-button-color: #607080;
+$form-file-button-bg: #e6eef5;
+$form-file-button-hover-bg: #dbe2e9;
+
+// Dropdowns
+$dropdown-bg: #fff;
+$dropdown-min-width: 15rem;
+$dropdown-border-width: 0;
+$dropdown-divider-bg: #bdc7d1;
+$dropdown-box-shadow: 1px 4px 15px #f4f5f9;
+$dropdown-link-hover-bg: #f8f9fa;
+$dropdown-link-disabled-color: #6c757d;
+$dropdown-item-padding-y: .45rem;
+$dropdown-item-padding-x: 1.5rem;
+$dropdown-dark-divider-bg: #bdc7d1;
+
+// Cards
+$card-bg: #fff;
+$card-border-radius: .7rem;
+$card-box-shadow: -8px 12px 18px 0 rgba(25, 42, 70, .13);
+$card-cap-padding-y: 1.5rem;
+$card-cap-padding-x: 1.5rem;
+$card-cap-bg: #fff;
+
+// Accordion
+$accordion-color: #607080;
+$accordion-bg: transparent;
+$accordion-button-active-bg: #eceff9;
+$accordion-button-active-color: #3c55ab;
+$accordion-icon-color: #607080;
+$accordion-icon-active-color: #3c55ab;
+$accordion-icon-transform: rotate(180deg);
+
+// Surfaces that were white in the Bootstrap 5.1 build
+$modal-content-bg: #fff;
+$popover-bg: #fff;
+$toast-background-color: rgba(255, 255, 255, .85);
+$list-group-bg: #fff;
+$pagination-bg: #fff;
+$pagination-hover-bg: #e9ecef;
+$pagination-disabled-bg: #fff;
+$popover-header-bg: #f0f0f0;
+$toast-header-background-color: rgba(255, 255, 255, .85);
+$offcanvas-bg-color: #fff;
+
+// Misc
+$badge-font-size: .85em;
+$thumbnail-bg: #f2f7ff;

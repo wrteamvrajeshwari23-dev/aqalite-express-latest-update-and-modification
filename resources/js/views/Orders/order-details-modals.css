@@ -1,0 +1,16 @@
+/* Cancel item modal shell (b-modal renders outside the scoped DOM) */
+#cancel-item-modal .modal-dialog {
+    max-width: 480px;
+}
+
+#cancel-item-modal .modal-content {
+    border-radius: var(--ui-radius-lg);
+    border: 1px solid var(--ui-border);
+    background: var(--ui-surface);
+    box-shadow: var(--ui-shadow-lg);
+    overflow: hidden;
+}
+
+#cancel-item-modal .modal-body {
+    padding: 0;
+}
