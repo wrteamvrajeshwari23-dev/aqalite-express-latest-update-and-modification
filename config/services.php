@@ -2,6 +2,21 @@
 
 return [
 
+    'echopay' => [
+        'key' => env('ECHOPAY_API_KEY'),
+        'base_url' => env('ECHOPAY_BASE_URL', 'https://dev.cloud.echopay.co.uk'),
+    ],
+
+    'uber' => [
+        'client_id' => env('UBER_DIRECT_CLIENT_ID'),
+        'client_secret' => env('UBER_DIRECT_CLIENT_SECRET'),
+        'customer_id' => env('UBER_DIRECT_CUSTOMER_ID'),
+        'webhook_secret' => env('UBER_DIRECT_WEBHOOK_SECRET'),
+        'country' => env('UBER_DIRECT_COUNTRY', 'GB'),
+        'dial_code' => env('UBER_DIRECT_DIAL_CODE', '44'),
+        'robo_courier' => env('UBER_DIRECT_ROBO_COURIER', false),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

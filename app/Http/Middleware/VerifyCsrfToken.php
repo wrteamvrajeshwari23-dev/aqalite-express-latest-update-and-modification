@@ -22,6 +22,7 @@ class VerifyCsrfToken extends Middleware
         'paytabs/redirect',
         'dpo/callback',
         'dpo/redirect',
+        'webhook/uber',
         'plugin/*',
     ];
 }

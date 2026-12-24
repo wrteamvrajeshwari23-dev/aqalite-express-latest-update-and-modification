@@ -87,6 +87,11 @@ class PaymentMethodsApiController extends Controller
         'dpo_service_type',
         'dpo_currency_code',
         'dpo_notification_url',
+        'echopay_payment_method',
+        'echopay_mode',
+        'echopay_api_key',
+        'echopay_base_url',
+        'echopay_link_type',
     ];
 
     public function save(Request $request)

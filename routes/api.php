@@ -702,6 +702,14 @@ Route::middleware(['auth:api', 'panel.access', 'panel.permission', 'demo.readonl
         Route::post('/update_items_status', [\App\Http\Controllers\API\OrdersApiController::class, 'updateItemsStatus'])->name('orders.update_items_status');
         Route::post('/cancel_order_item', [\App\Http\Controllers\API\OrdersApiController::class, 'cancelOrderItem'])->name('orders.cancel_order_item');
         Route::post('/regenerate_delivery_otp', [\App\Http\Controllers\API\OrdersApiController::class, 'regenerateDeliveryOtp'])->name('orders.regenerate_delivery_otp');
+        // Uber Direct courier for one seller's items (admin: any seller of the order; seller: own items)
+        Route::group(['prefix' => 'uber'], function () {
+            Route::get('delivery', [\App\Http\Controllers\API\UberDirectApiController::class, 'show']);
+            Route::post('quote', [\App\Http\Controllers\API\UberDirectApiController::class, 'quote'])->middleware('throttle:30,1')->name('orders.uber.quote');
+            Route::post('dispatch', [\App\Http\Controllers\API\UberDirectApiController::class, 'dispatchDelivery'])->middleware('throttle:20,1')->name('orders.uber.dispatch');
+            Route::post('cancel', [\App\Http\Controllers\API\UberDirectApiController::class, 'cancel'])->middleware('throttle:20,1')->name('orders.uber.cancel');
+            Route::post('refresh', [\App\Http\Controllers\API\UberDirectApiController::class, 'refresh'])->middleware('throttle:30,1')->name('orders.uber.refresh');
+        });
         // Shiprocket add-on: one seller's shipment of an order (admin: any seller of the order; seller: own items)
         Route::group(['prefix' => 'shiprocket'], function () {
             Route::get('context', [\App\Http\Controllers\API\ShiprocketApiController::class, 'context']);

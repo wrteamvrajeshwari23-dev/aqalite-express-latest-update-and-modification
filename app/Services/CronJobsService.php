@@ -41,6 +41,7 @@ class CronJobsService
         'shipping:sync-tracking' => 'Refreshes Shiprocket tracking of open shipments and moves their orders along.',
         'plugins:verify-licences' => 'Checks the purchase codes of installed add-ons again.',
         'auto-assign:sweep-timeouts' => 'Expires unanswered delivery boy offers and moves auto-assign to the next round.',
+        'echopay:sync' => 'Confirms EchoPay payments the customer did not come back from.',
         'orders:expire-pending' => 'Cancels unpaid online orders after the pending-order time and returns their stock.',
         'users:prune-unverified' => 'Removes email accounts never verified within 7 days (and with no orders).',
         'panel:notify-low-stock' => 'Sends one low-stock bell notification to admin staff and each seller.',

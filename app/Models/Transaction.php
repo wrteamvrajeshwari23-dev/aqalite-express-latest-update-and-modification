@@ -23,6 +23,7 @@ class Transaction extends Model
     public static $paymentTypeCashfree = "Cashfree";
     public static $paymentTypePaytabs = "Paytabs";
     public static $paymentTypeDpo = "DPO";
+    public static $paymentTypeEchoPay = "EchoPay";
     public static $paymentTypeInAppPurchase = "InAppPurchase";
 
     // Normalized type keys stored in transactions.type (used for lang-wise labels)
@@ -37,6 +38,7 @@ class Transaction extends Model
     public static $typeCashfree = 'txn_type_cashfree';
     public static $typePaytabs = 'txn_type_paytabs';
     public static $typeDpo = 'txn_type_dpo';
+    public static $typeEchoPay = 'txn_type_echopay';
     public static $typeInAppPurchase = 'txn_type_in_app_purchase';
 
     protected $fillable = ['user_id','order_id','type',

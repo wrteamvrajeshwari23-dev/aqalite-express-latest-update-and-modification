@@ -86,6 +86,10 @@ class OrderStockService
         $expired = 0;
         foreach ($ids as $id) {
             try {
+                // EchoPay has no webhook: ask it before cancelling. If it cannot be asked, keep the order for the next run.
+                if (\App\Models\EchoPayPayment::where('type', 'order')->where('ref_id', $id)->whereNull('settled_at')->exists()) {
+                    app(\App\Services\EchoPay\EchoPayService::class)->syncOrder((int) $id);
+                }
                 DB::transaction(function () use ($id, &$expired) {
                     $order = \App\Models\Order::withoutGlobalScope('module')->where('id', $id)->lockForUpdate()->first();
                     if (!$order || (int) $order->active_status !== (int) OrderStatusList::$paymentPending) {

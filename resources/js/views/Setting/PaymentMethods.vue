@@ -279,6 +279,11 @@ export default {
                 dpo_service_type: "",
                 dpo_currency_code: "",
                 dpo_notification_url: this.$baseUrl + "/dpo/callback",
+                echopay_payment_method: 0,
+                echopay_mode: "",
+                echopay_api_key: "",
+                echopay_base_url: "",
+                echopay_link_type: "",
             },
             record: null,
             savedSnapshot: '',
@@ -393,6 +398,16 @@ export default {
                             help: t('dpo_supported', 'DPO supported currencies.'), link: 'https://docs.directpay.online/' },
                     ],
                     urls: [{ model: 'dpo_notification_url', label: l('notification_url', 'Notification URL') }],
+                },
+                {
+                    key: 'echopay', name: 'EchoPay', flag: 'echopay_payment_method', mode: 'echopay_mode', icon: 'fas fa-university', color: '#2563eb',
+                    tagline: l('echopay_tagline', 'Open Banking & cards (UK)'), desc: t('echopay_payments_desc', 'Accept bank and card payments in GBP through EchoPay.'),
+                    fields: [
+                        { model: 'echopay_api_key', type: 'secret', label: l('api_key', 'API key') },
+                        { model: 'echopay_base_url', label: l('echopay_base_url', 'API base URL'), placeholder: 'https://dev.cloud.echopay.co.uk' },
+                        { model: 'echopay_link_type', label: l('echopay_link_type', 'Link type'), placeholder: 'echopay-card' },
+                    ],
+                    urls: [],
                 },
             ];
         },
@@ -553,6 +568,12 @@ export default {
                     pm.dpo_company_token = r.dpo_company_token;
                     pm.dpo_service_type = r.dpo_service_type;
                     pm.dpo_currency_code = r.dpo_currency_code ?? "";
+
+                    pm.echopay_payment_method = r.echopay_payment_method;
+                    pm.echopay_mode = r.echopay_mode;
+                    pm.echopay_api_key = r.echopay_api_key;
+                    pm.echopay_base_url = r.echopay_base_url;
+                    pm.echopay_link_type = r.echopay_link_type;
 
                     this.savedSnapshot = JSON.stringify(pm);
                 }

@@ -226,6 +226,7 @@ Route::group(['middleware' => ['auth.customer']], function () {
         //Checkout
         Route::post('place_order', [\App\Http\Controllers\API\Customer\OrderApiController::class, 'placeOrder'])->middleware('throttle:10,1');
         Route::post('initiate_transaction', [\App\Http\Controllers\API\Customer\OrderApiController::class, 'initiateTransaction'])->middleware('throttle:20,1');
+        Route::post('echopay/status', [\App\Http\Controllers\EchoPayController::class, 'status'])->middleware('throttle:30,1');
         Route::post('add_transaction', [\App\Http\Controllers\API\Customer\OrderApiController::class, 'addTransaction'])->middleware('throttle:20,1');
         Route::post('update_order_status', [\App\Http\Controllers\API\Customer\OrderApiController::class, 'updateOrderStatus']);
         Route::post('orders/redeem_cashback', [\App\Http\Controllers\API\Customer\OrderApiController::class, 'redeemCashback'])->middleware('throttle:10,1');

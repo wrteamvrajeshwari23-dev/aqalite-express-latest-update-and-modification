@@ -585,7 +585,8 @@ class AutoAssignDeliveryBoyService
 
     private static function isAssignable(Order $order): bool
     {
-        return !in_array((int) $order->active_status, [OrderStatusList::$cancelled, OrderStatusList::$returned], true);
+        return !in_array((int) $order->active_status, [OrderStatusList::$cancelled, OrderStatusList::$returned], true)
+            && !\App\Models\UberDelivery::activeFor((int) $order->id);
     }
 
     private static function toFloatOrNull($value): ?float

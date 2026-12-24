@@ -96,7 +96,7 @@ class OrderApiController extends Controller
                 Transaction::$paymentTypeCod, Transaction::$paymentTypeWallet, Transaction::$paymentTypeStripe,
                 Transaction::$paymentTypeRazorpay, Transaction::$paymentTypePaystack, Transaction::$paymentTypePaypal,
                 Transaction::$paymentTypeMidtrans, Transaction::$paymentTypePhonepe, Transaction::$paymentTypeCashfree,
-                Transaction::$paymentTypePaytabs, Transaction::$paymentTypeDpo,
+                Transaction::$paymentTypePaytabs, Transaction::$paymentTypeDpo, Transaction::$paymentTypeEchoPay,
             ];
             if (!in_array($request->payment_method, $knownMethods, true)) {
                 return CommonHelper::responseError('invalid_payment_methods');
@@ -1296,6 +1296,39 @@ class OrderApiController extends Controller
             }
             // Return the hosted payment page URL for redirection
             return CommonHelper::responseWithData($dpo_redirect_url);
+        } else if ($request->payment_method == Transaction::$paymentTypeEchoPay) {
+            if (Setting::get_value('echopay_payment_method') != 1) {
+                return CommonHelper::responseError('invalid_payment_methods');
+            }
+            $epType = (string) $request->type;
+            // The amount and the order are read from our database, never taken from the app.
+            if ($epType === 'order') {
+                $epOrder = Order::where('id', $request->order_id)->where('user_id', auth()->id())->first();
+                if (!$epOrder || (int) $epOrder->active_status !== (int) \App\Models\OrderStatusList::$paymentPending) {
+                    return CommonHelper::responseError('order_not_found_4');
+                }
+                [$epRef, $epAmount] = [(int) $epOrder->id, (float) $epOrder->final_total];
+            } elseif ($epType === 'wallet') {
+                [$epRef, $epAmount] = [0, (float) $request->wallet_amount];
+            } elseif ($epType === 'subscription') {
+                [$epRef, $epAmount] = [(int) $request->subscription_plan_id, (float) $subscription_amount];
+            } else {
+                return CommonHelper::responseError('invalid_payment_methods');
+            }
+            if ($epAmount <= 0 || $epAmount > 25000) {
+                return CommonHelper::responseError('invalid_amount');
+            }
+            try {
+                $epOut = app(\App\Services\EchoPay\EchoPayService::class)->initiate($epType, $epRef, $epAmount, auth()->user());
+            } catch (\Throwable $e) {
+                Log::error('EchoPay initiate failed: ' . $e->getMessage());
+                return CommonHelper::responseError('error_while_communicating_with_echopay_server');
+            }
+            if ($epType === 'order') {
+                $epOrder->payment_method = $request->payment_method;
+                $epOrder->save();
+            }
+            return CommonHelper::responseWithData($epOut);
         } else {
             return CommonHelper::responseError('invalid_payment_methods');
         }

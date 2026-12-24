@@ -317,6 +317,9 @@ class SettingApiController extends Controller
             "dpo_mode",
             "dpo_currency_code",
 
+            "echopay_payment_method",
+            "echopay_mode",
+
         );
         $settings = Setting::whereIn('variable', $variables)->get();
         $data = array();

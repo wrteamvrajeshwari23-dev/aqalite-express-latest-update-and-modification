@@ -50,6 +50,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('plugins:verify-licences')->dailyAt('03:15')->withoutOverlapping();
         $schedule->command('auto-assign:sweep-timeouts')->everyMinute();
         // Unpaid online orders stop holding stock after pending_order_expiry_minutes (default 24 h).
+        $schedule->command('echopay:sync')->everyTwoMinutes()->withoutOverlapping();
         $schedule->command('orders:expire-pending')->everyFifteenMinutes()->withoutOverlapping();
         // Email accounts never verified within 7 days (and with no orders) stop holding their address.
         $schedule->command('users:prune-unverified')->daily();

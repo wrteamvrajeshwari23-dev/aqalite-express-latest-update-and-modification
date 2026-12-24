@@ -97,6 +97,9 @@ Route::match(['get', 'post'], 'paytabs/redirect', [\App\Http\Controllers\Paytabs
 Route::post('dpo/callback', [\App\Http\Controllers\DpoController::class, 'dpoCallback'])->name('dpo.callback');
 Route::match(['get', 'post'], 'dpo/redirect', [\App\Http\Controllers\DpoController::class, 'dpoRedirect'])->name('dpo.redirect');
 
+Route::get('echopay/return', [\App\Http\Controllers\EchoPayController::class, 'handleReturn'])->name('echopay.return')->middleware('throttle:60,1');
+Route::post('webhook/uber', [\App\Http\Controllers\UberWebhookController::class, 'handle'])->middleware('throttle:600,1');
+
 //for localization in vuejs
 Route::post('api/change_language', [\App\Http\Controllers\Controller::class, 'doLanguageChange'])->name('change_language');
 Route::post('api/clear_language_session', [\App\Http\Controllers\Controller::class, 'clearLanguageSession'])->name('clear_language_session');
