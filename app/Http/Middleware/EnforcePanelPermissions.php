@@ -102,7 +102,7 @@ class EnforcePanelPermissions
 
             // Money and secrets: strict, reads included
             'payment_methods' => ['manage_payment_methods'], 'firebase' => ['manage_Notification_settings'],
-            'plugins' => ['manage_plugins'], 'shiprocket' => 'ANY', 'ai_settings' => ['ai_settings'], 'ai_settings/status' => 'ANY', 'sms_settings' => ['sms_settings'], 'mail_settings' => ['manage_Notification_settings'], 'realtime_settings' => ['realtime_settings'],
+            'plugins' => ['manage_plugins'], 'uber_settings' => ['manage_store_settings'], 'shiprocket' => 'ANY', 'ai_settings' => ['ai_settings'], 'ai_settings/status' => 'ANY', 'sms_settings' => ['sms_settings'], 'mail_settings' => ['manage_Notification_settings'], 'realtime_settings' => ['realtime_settings'],
             'deeplink_settings' => ['deeplink_settings'], 'popup' => ['popup_offer'], 'logs' => ['manage_system_updater', 'manage_store_settings'],
             'store_settings/purchase_code' => ['manage_system_registration', 'manage_store_settings'],
             'store_settings/purchase_code_updater' => ['manage_system_updater', 'manage_store_settings'],

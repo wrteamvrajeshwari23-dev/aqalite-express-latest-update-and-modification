@@ -306,6 +306,7 @@ export default {
                         { name: __('page_builder'), url: '/page_builder', permission: 'page_builder_list' },
                     ]
                 },
+                { key: 'uber_direct', group: 'storefront', name: 'Uber Direct', icon: 'truck', url: '/uber_direct', permission: 'manage_store_settings' },
                 { key: 'theme', group: 'storefront', name: __('theme_settings'), icon: 'paint-brush', url: '/theme-settings', permission: 'theme_settings' },
                 {
                     key: 'blogs', group: 'storefront', name: __('blogs'), icon: 'pen', permission: null, submenu: [

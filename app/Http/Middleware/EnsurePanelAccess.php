@@ -70,6 +70,9 @@ class EnsurePanelAccess
         'POST orders/shiprocket/quote', 'POST orders/shiprocket/book', 'POST orders/shiprocket/waybill',
         'POST orders/shiprocket/pickup', 'POST orders/shiprocket/label', 'POST orders/shiprocket/cancel',
         'POST orders/shiprocket/refresh', 'POST orders/shiprocket/register_pickup',
+        // Uber Direct: UberDirectApiController keeps a seller to its own items
+        'GET orders/uber/delivery', 'POST orders/uber/quote', 'POST orders/uber/dispatch', 'POST orders/uber/cancel',
+        'POST orders/uber/refresh',
         // media
         'GET media', 'POST media/save', 'POST media/delete', 'POST media/multiple_delete', 'POST media/editor_upload',
         // custom fields (scoped to the seller's own in the controller)

@@ -1199,6 +1199,9 @@ class OrdersApiController extends Controller
             return CommonHelper::responseError('delivery_boy_not_available_for_this_account');
         }
         $order = Order::find($request->order_id);
+        if ($order && \App\Models\UberDelivery::activeFor((int) $order->id)) {
+            return CommonHelper::responseError('An Uber courier is booked for this order. Cancel it before assigning a delivery partner.');
+        }
 
         // Same rule as the driver list the order screen offers: an active driver, and for the admin's pool one that serves
         // the order's city. (A blocked, rejected or deactivated driver, or one of another city, used to be assignable by id.)

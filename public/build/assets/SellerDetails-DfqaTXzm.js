@@ -1,0 +1,1 @@
+import{R as e,T as t,Z as n,tt as r}from"./vendor-vue-CzGUGMHf.js";import{s as i}from"./vendor-maps-o5xcrE5S.js";import a from"./SellerRegister-CAdLYPrR.js";e();var o={name:`SellerDetails`,components:{SellerRegister:a}};function s(e,i,a,o,s,c){let l=r(`seller-register`);return n(),t(l,{mode:`details`})}var c=i(o,[[`render`,s]]);export{c as default};

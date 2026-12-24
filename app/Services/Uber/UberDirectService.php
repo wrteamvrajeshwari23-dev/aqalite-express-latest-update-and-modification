@@ -62,6 +62,9 @@ class UberDirectService
     /** Request fields shared by the quote and the delivery, or the reason this order cannot go by Uber. */
     private function shipment(Order $order, int $sellerId): array
     {
+        if (!$this->client->enabled()) {
+            throw new RuntimeException('Uber Direct is turned off.');
+        }
         if ($order->order_type === 'selfpickup') {
             throw new RuntimeException('Self pickup orders are not delivered.');
         }

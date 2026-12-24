@@ -455,6 +455,7 @@
                                     </div>
                                 </form>
                             </div>
+                            <uber-delivery-card v-if="id && !isDeliveryBoyRoute && !isDeliveryBoyRole" :order-id="id" @changed="getOrder" />
                             <!-- Delivery method "Shiprocket": book / track the courier shipment. Always mounted (hidden
                                  otherwise) so it can report whether Shiprocket is available and whether a shipment is booked. -->
                             <div class="od-action-block" v-if="id && !isDeliveryBoyRoute && !isDeliveryBoyRole"
@@ -641,6 +642,7 @@ import Auth from '../../Auth.js';
 import PanelContext from '../../mixins/PanelContext';
 import RiderLiveMap from '../../components/RiderLiveMap.vue';
 import ShiprocketShipmentCard from '../../components/ShiprocketShipmentCard.vue';
+import UberDeliveryCard from '../../components/UberDeliveryCard.vue';
 import { defineAsyncComponent } from 'vue';
 import { orderPhone, orderTel, orderMapsUrl, isCodOrder } from '../../utils/orderContact.js';
 import { readOrderNav, orderNavPosition, formatOrderDateTime, formatOrderDate, isTypingTarget } from './orderNav.js';
@@ -652,7 +654,7 @@ const OrderStaffActivityCard = defineAsyncComponent(() => import('../../componen
 export default {
     // Panel (admin / seller / delivery boy) from the URL, not the role name: staff have their own role names.
     mixins: [PanelContext],
-    components: { OrderStatusAction, RiderLiveMap, ShiprocketShipmentCard, OrderBusinessDetailsCard, OrderCashbackCard, OrderStaffActivityCard, OrderDocButton },
+    components: { OrderStatusAction, RiderLiveMap, ShiprocketShipmentCard, UberDeliveryCard, OrderBusinessDetailsCard, OrderCashbackCard, OrderStaffActivityCard, OrderDocButton },
     data: function () {
         return {
             login_user: Auth.user,

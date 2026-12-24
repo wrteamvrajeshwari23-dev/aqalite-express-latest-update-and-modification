@@ -52,7 +52,7 @@ class UberDirectApiController extends Controller
     public function show(Request $request)
     {
         return $this->forOrder($request, fn ($order, $sellerId) => CommonHelper::responseWithData([
-            'enabled' => $this->client->configured(),
+            'enabled' => $this->client->enabled(),
             'delivery' => $this->latest($order, $sellerId),
         ]));
     }

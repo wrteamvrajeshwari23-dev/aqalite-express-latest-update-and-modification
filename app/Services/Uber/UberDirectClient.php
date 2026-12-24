@@ -18,6 +18,18 @@ class UberDirectClient
         return (string) (Setting::get_value('uber_' . $name) ?: config('services.uber.' . $name));
     }
 
+    /** disabled (default) | admin (the admin's Uber account). */
+    public static function mode(): string
+    {
+        return Setting::get_value('uber_mode') === 'admin' ? 'admin' : 'disabled';
+    }
+
+    /** New quotes and bookings are allowed. Existing deliveries are followed and cancelled either way. */
+    public function enabled(): bool
+    {
+        return self::mode() !== 'disabled' && $this->configured();
+    }
+
     public function configured(): bool
     {
         return self::setting('client_id') !== '' && self::setting('client_secret') !== '' && self::setting('customer_id') !== '';

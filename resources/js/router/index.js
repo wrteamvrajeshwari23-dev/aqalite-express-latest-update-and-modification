@@ -89,6 +89,7 @@ const StockAlerts = () => import("../views/Customers/StockAlerts.vue");
 const ThemeSettings = () => import("../views/Setting/ThemeSettings");
 //Setting - Payment Methods
 const PaymentMethods = () => import("../views/Setting/PaymentMethods");
+const UberDirectSettings = () => import("../views/Setting/UberDirectSettings");
 
 //Setting - Additional Charges
 const AdditionalCharges = () => import("../views/Setting/AdditionalCharges");
@@ -1029,6 +1030,12 @@ function configRoutes() {
                         title: 'Theme Settings'
 
                     },
+                },
+                {
+                    path: "uber_direct",
+                    name: "Uber Direct",
+                    component: UberDirectSettings,
+                    meta: { permission: 'manage_store_settings', role: adminRoles, title: 'Uber Direct' },
                 },
                 {
                     path: "payment_methods",

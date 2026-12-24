@@ -725,6 +725,10 @@ Route::middleware(['auth:api', 'panel.access', 'panel.permission', 'demo.readonl
         });
     });
 
+    // Uber Direct settings (admin only; checked in the controller)
+    Route::get('uber_settings', [\App\Http\Controllers\API\UberSettingsApiController::class, 'index']);
+    Route::post('uber_settings', [\App\Http\Controllers\API\UberSettingsApiController::class, 'save'])->name('uber_settings.save');
+
     // Shiprocket mode and add-on state (menus, order page)
     Route::get('shiprocket/status', [\App\Http\Controllers\API\ShiprocketApiController::class, 'status']);
 
