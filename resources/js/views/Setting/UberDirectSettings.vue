@@ -17,6 +17,13 @@
                         <input :id="'ud_' + f.key" class="form-control" :type="f.secret ? 'password' : 'text'" v-model="form[f.key]" autocomplete="off"
                             :placeholder="f.secret && form[f.key + '_saved'] ? 'Saved. Leave blank to keep it.' : ''">
                     </div>
+                    <div class="col-12 mb-2">
+                        <div class="form-check">
+                            <input id="ud_charge" class="form-check-input" type="checkbox" v-model="form.checkout_charge">
+                            <label class="form-check-label" for="ud_charge">Use Uber's quote as the delivery charge at checkout</label>
+                        </div>
+                        <small class="text-muted">If Uber cannot quote an address, the city's normal delivery charge applies.</small>
+                    </div>
                     <div class="col-12 mb-3">
                         <div class="form-check">
                             <input id="ud_robo" class="form-check-input" type="checkbox" v-model="form.robo_courier">
@@ -44,7 +51,7 @@ export default {
     data() {
         return {
             loaded: false, saving: false,
-            form: { mode: 'disabled', client_id: '', client_secret: '', customer_id: '', webhook_secret: '', country: 'GB', dial_code: '44', robo_courier: false, webhook_url: '' },
+            form: { mode: 'disabled', client_id: '', client_secret: '', customer_id: '', webhook_secret: '', country: 'GB', dial_code: '44', robo_courier: false, checkout_charge: true, webhook_url: '' },
             fields: [
                 { key: 'client_id', label: 'Client ID' },
                 { key: 'client_secret', label: 'Client secret', secret: true },

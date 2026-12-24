@@ -36,6 +36,8 @@ class UberSettingsApiController extends Controller
         }
         $data['robo_courier'] = filter_var(UberDirectClient::setting('robo_courier'), FILTER_VALIDATE_BOOLEAN);
 
+        $data['checkout_charge'] = Setting::get_value('uber_checkout_charge') !== '0';
+
         return CommonHelper::responseWithData($data);
     }
 
@@ -53,12 +55,14 @@ class UberSettingsApiController extends Controller
             'country' => 'required|string|size:2',
             'dial_code' => 'required|digits_between:1,4',
             'robo_courier' => 'required|boolean',
+            'checkout_charge' => 'required|boolean',
         ]);
         if ($validator->fails()) {
             return CommonHelper::responseError($validator->errors()->first());
         }
 
         $values = ['mode' => $request->mode, 'robo_courier' => $request->boolean('robo_courier') ? '1' : '0'];
+        $values['checkout_charge'] = $request->boolean('checkout_charge') ? '1' : '0';
         foreach (self::TEXT as $key) {
             $values[$key] = trim((string) $request->input($key));
         }

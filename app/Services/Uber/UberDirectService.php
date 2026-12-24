@@ -6,11 +6,13 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\OrderStatusList;
 use App\Models\Seller;
+use App\Models\Setting;
 use App\Models\UberDelivery;
 use App\Services\Shipping\CourierStatusService;
 use App\Services\Shipping\ShippingInterface;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
 /** Books an Uber courier for one seller's items of an order and keeps the order in step with it. */
@@ -59,6 +61,78 @@ class UberDirectService
         ], JSON_UNESCAPED_UNICODE);
     }
 
+    /** The delivery charge at checkout follows Uber's quote (on unless switched off on the Uber settings screen). */
+    public static function chargesAtCheckout(): bool
+    {
+        return UberDirectClient::mode() !== 'disabled' && Setting::get_value('uber_checkout_charge') !== '0';
+    }
+
+    /**
+     * Uber's fee from a seller's store to one of the signed-in customer's saved addresses, or null when Uber cannot
+     * quote it (the city's own charge applies then). The app only sends coordinates, so the address is matched on them.
+     * Kept for 15 minutes (a quote's lifetime) so the cart and place_order see the same price.
+     */
+    public function checkoutRate(int $sellerId, float $latitude, float $longitude): ?float
+    {
+        $userId = auth('api-customers')->id();
+        if (!$userId || !$this->client->enabled() || !self::chargesAtCheckout()) {
+            return null;
+        }
+        $drop = DB::table('user_addresses')->where('user_id', $userId)
+            // Coordinates are stored as text: compare them as numbers, not strings.
+            ->whereRaw('ABS(CAST(latitude AS DECIMAL(11,7)) - ?) <= 0.0001', [$latitude])
+            ->whereRaw('ABS(CAST(longitude AS DECIMAL(11,7)) - ?) <= 0.0001', [$longitude])
+            ->orderByDesc('id')->first();
+        if (!$drop) {
+            return null;
+        }
+        $key = 'uber_checkout:' . $sellerId . ':' . md5(json_encode([$drop->id, $drop->address, $drop->pincode, $drop->latitude, $drop->longitude]));
+        $cached = Cache::get($key);
+        if ($cached !== null) {
+            return $cached === false ? null : (float) $cached;
+        }
+        try {
+            $body = $this->route(Seller::withoutGlobalScopes()->findOrFail($sellerId), $drop);
+            $quote = $this->client->quote($body);
+            if (!isset($quote['fee'])) {
+                throw new RuntimeException('Uber returned no fee.');
+            }
+            $rate = round($quote['fee'] / 100, 2);
+            Cache::put($key, $rate, now()->addMinutes(15));
+            return $rate;
+        } catch (\Throwable $e) {
+            Log::warning('Uber checkout quote failed: ' . $e->getMessage(), ['seller' => $sellerId]);
+            Cache::put($key, false, now()->addMinute()); // do not ask again on every cart view
+            return null;
+        }
+    }
+
+    /** Addresses and coordinates of a store-to-customer trip. */
+    private function route(Seller $seller, object $drop): array
+    {
+        $pickup = DB::table('seller_pickup_addresses')->where('seller_id', $seller->id)->first();
+        $city = $seller->city_id ? DB::table('cities')->where('id', $seller->city_id)->first(['name', 'state']) : null;
+        $body = [
+            'pickup_address' => $this->address(
+                (string) ($pickup->address ?? '') ?: (string) ($seller->street ?: $seller->formatted_address),
+                (string) ($pickup->city ?? '') ?: (string) ($city->name ?? ''),
+                (string) ($pickup->state ?? '') ?: (string) ($seller->state ?: ($city->state ?? '')),
+                (string) ($pickup->pincode ?? '')
+            ),
+            'dropoff_address' => $this->address(
+                trim(implode(', ', array_filter([$drop->house_no ?? null, $drop->address, $drop->area ?? null]))),
+                (string) $drop->city, (string) $drop->state, (string) $drop->pincode
+            ),
+        ];
+        foreach (['pickup' => $seller, 'dropoff' => $drop] as $side => $place) {
+            if (is_numeric($place->latitude) && is_numeric($place->longitude) && (float) $place->latitude != 0) {
+                $body[$side . '_latitude'] = (float) $place->latitude;
+                $body[$side . '_longitude'] = (float) $place->longitude;
+            }
+        }
+        return $body;
+    }
+
     /** Request fields shared by the quote and the delivery, or the reason this order cannot go by Uber. */
     private function shipment(Order $order, int $sellerId): array
     {
@@ -83,35 +157,18 @@ class UberDirectService
 
         $seller = Seller::withoutGlobalScopes()->findOrFail($sellerId);
         $pickup = DB::table('seller_pickup_addresses')->where('seller_id', $sellerId)->first();
-        $city = $seller->city_id ? DB::table('cities')->where('id', $seller->city_id)->first(['name', 'state']) : null;
         $drop = $order->address_id ? DB::table('user_addresses')->where('id', $order->address_id)->first() : null;
         $user = DB::table('users')->where('id', $order->user_id)->first(['name', 'mobile']);
         if (!$drop) {
             throw new RuntimeException('The delivery address of this order no longer exists.');
         }
 
-        $body = [
-            'pickup_address' => $this->address(
-                (string) ($pickup->address ?? '') ?: (string) ($seller->street ?: $seller->formatted_address),
-                (string) ($pickup->city ?? '') ?: (string) ($city->name ?? ''),
-                (string) ($pickup->state ?? '') ?: (string) ($seller->state ?: ($city->state ?? '')),
-                (string) ($pickup->pincode ?? '')
-            ),
-            'dropoff_address' => $this->address(
-                trim(implode(', ', array_filter([$drop->house_no ?? null, $drop->address, $drop->area ?? null]))),
-                (string) $drop->city, (string) $drop->state, (string) $drop->pincode
-            ),
+        $body = $this->route($seller, $drop) + [
             'pickup_name' => (string) ($seller->store_name ?: $seller->name),
             'pickup_phone_number' => self::phone((string) (($pickup->phone ?? '') ?: $seller->mobile)),
             'dropoff_name' => (string) (($drop->name ?? '') ?: ($user->name ?? 'Customer')),
             'dropoff_phone_number' => self::phone((string) (($drop->mobile ?? '') ?: ($order->mobile ?: ($user->mobile ?? '')))),
         ];
-        foreach (['pickup' => $seller, 'dropoff' => $drop] as $side => $place) {
-            if (is_numeric($place->latitude) && is_numeric($place->longitude) && (float) $place->latitude != 0) {
-                $body[$side . '_latitude'] = (float) $place->latitude;
-                $body[$side . '_longitude'] = (float) $place->longitude;
-            }
-        }
         return $body;
     }
 

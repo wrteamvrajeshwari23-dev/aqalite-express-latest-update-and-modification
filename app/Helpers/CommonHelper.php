@@ -2459,6 +2459,17 @@ class CommonHelper
             $charge_method = $city['delivery_charge_method'];
             $min_amount_for_free_delivery = $city['min_amount_for_free_delivery'];
 
+            // Uber Direct on: its quote is the delivery charge. No quote: the city's own method below.
+            if (empty($courier['skip']) && !empty($courier['seller_id']) && \App\Services\Uber\UberDirectService::chargesAtCheckout()) {
+                $uberRate = app(\App\Services\Uber\UberDirectService::class)->checkoutRate((int) $courier['seller_id'], (float) $latitudeFrom, (float) $longitudeFrom);
+                if ($uberRate !== null) {
+                    if ($min_amount_for_free_delivery <= $sub_total && $min_amount_for_free_delivery != 0) {
+                        $uberRate = 0;
+                    }
+                    return ['error' => false, 'message' => 'Data fetched successfully.', 'charge' => $uberRate, 'distance' => '0', 'duration' => '0'];
+                }
+            }
+
             if ($charge_method == 'courier_charges') {
                 // Only the courier's rate (the city's own charges are not added). No rate, add-on off or uninstalled,
                 // Shiprocket disabled, seller off: the city's Fixed charge applies, by itself.
